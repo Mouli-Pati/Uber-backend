@@ -12,7 +12,7 @@ export async function registerCaptain(req, res, next) {
       return res.status(400).json({ errors: errors.array() });
     }
 
-    const { fullname, email, password, vehicle } = req.body;
+    const { fullname,profileImage, email, password, vehicle } = req.body;
 
     const isCaptainAlreadyExist = await Captain.findOne({
       email: email.trim().toLowerCase(),
@@ -27,6 +27,7 @@ export async function registerCaptain(req, res, next) {
     const captain = await createCaptain({
       firstname: fullname.firstname,
       lastname: fullname.lastname || undefined,
+      profileImage: profileImage|| "",
       email: email.trim().toLowerCase(),
       password: hashedPassword,
       color: vehicle.color,
@@ -43,6 +44,7 @@ export async function registerCaptain(req, res, next) {
         _id: captain._id,
         email: captain.email,
         fullname: captain.fullname,
+        profileImage: captain.profileImage,
         vehicle: captain.vehicle,
         status: captain.status,
       },
@@ -97,6 +99,7 @@ export async function loginCaptain(req, res, next) {
         _id: captain._id,
         email: captain.email,
         fullname: captain.fullname,
+        profileImage: captain.profileImage,
         vehicle: captain.vehicle,
         status: captain.status,
       },

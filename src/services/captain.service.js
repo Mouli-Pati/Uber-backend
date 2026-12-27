@@ -2,6 +2,7 @@ import {Captain} from "../models/captain.model.js"
 export const createCaptain = async ({
   firstname,
   lastname,
+  profileImage,
   email,
   password,
   color,
@@ -25,6 +26,7 @@ export const createCaptain = async ({
       firstname,
       ...(lastname ? { lastname } : {}),
     },
+    profileImage: profileImage || "",
     email,
     password,
     vehicle: {
